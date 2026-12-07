@@ -219,6 +219,21 @@
 
     .merci.visible { opacity: 1; visibility: visible; }
 
+    /* Bouton pendant l'envoi */
+    .bouton:disabled { opacity: 0.5; cursor: wait; }
+
+    /* Message d'erreur, discret, en blanc */
+    .erreur {
+      min-height: 1.5em;
+      margin-top: -1.25rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--gris);
+    }
+
+    /* Champ piège anti-spam, invisible pour les visiteurs */
+    .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
     /* ---------- Instagram ---------- */
     .instagram {
       display: inline-flex;
@@ -363,7 +378,13 @@
       <p class="slogan apparition" style="--delai: 0.45s">Racontez-moi votre histoire</p>
 
       <div class="zone-formulaire apparition" style="--delai: 0.65s">
-        <form class="formulaire" id="formulaire">
+        <!-- Les messages sont transmis par Formspree à l'adresse e-mail du compte -->
+        <form class="formulaire" id="formulaire" action="https://formspree.io/f/xgayejad" method="POST">
+          <input type="hidden" name="_subject" value="Nouveau message depuis le site de Karina">
+          <div class="piege" aria-hidden="true">
+            <label for="_gotcha">Ne pas remplir</label>
+            <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
           <div class="champ">
             <label for="nom">Nom</label>
             <input type="text" id="nom" name="nom" placeholder="Nom" autocomplete="name" required>
@@ -377,6 +398,7 @@
             <textarea id="message" name="message" placeholder="Votre message" required></textarea>
           </div>
           <button class="bouton" type="submit">Envoyer</button>
+          <p class="erreur" id="erreur" role="alert"></p>
         </form>
 
         <p class="merci" id="merci" role="status" aria-live="polite">Merci. Je vous contacterai bientôt.</p>
@@ -399,15 +421,37 @@
   </footer>
 
   <script>
-    // Le formulaire n'est pas envoyé : on affiche simplement le message de remerciement.
+    // Envoi du formulaire à Formspree sans quitter la page.
+    // Le remerciement ne s'affiche que si l'envoi a réussi.
     const formulaire = document.getElementById("formulaire");
     const merci = document.getElementById("merci");
+    const erreur = document.getElementById("erreur");
+    const boutonEnvoi = formulaire.querySelector(".bouton");
 
-    formulaire.addEventListener("submit", (e) => {
+    formulaire.addEventListener("submit", async (e) => {
       e.preventDefault();
-      formulaire.classList.add("masque");
-      formulaire.setAttribute("aria-hidden", "true");
-      merci.classList.add("visible");
+      erreur.textContent = "";
+      boutonEnvoi.disabled = true;
+      boutonEnvoi.textContent = "Envoi…";
+
+      try {
+        const reponse = await fetch(formulaire.action, {
+          method: "POST",
+          body: new FormData(formulaire),
+          headers: { Accept: "application/json" }
+        });
+
+        if (!reponse.ok) throw new Error("Réponse " + reponse.status);
+
+        formulaire.classList.add("masque");
+        formulaire.setAttribute("aria-hidden", "true");
+        merci.classList.add("visible");
+        formulaire.reset();
+      } catch (err) {
+        erreur.textContent = "L'envoi n'a pas abouti. Merci de réessayer dans un instant.";
+        boutonEnvoi.disabled = false;
+        boutonEnvoi.textContent = "Envoyer";
+      }
     });
   </script>
   <script>
