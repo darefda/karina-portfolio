@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À propos — Karina</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Cpath d='M22 14v36M44 14L23 34M30 28l15 22' stroke='%23fff' stroke-width='4.5' stroke-linecap='square' fill='none'/%3E%3C/svg%3E">
+  <meta name="description" content="Découvrez Karina, photographe de mariage.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Pinyon+Script&family=Viaoda+Libre&display=swap" rel="stylesheet">
+
+  <script>document.documentElement.classList.add("js");</script>
+
+  <style>
+    :root {
+      --noir: #000000;
+      --blanc: #FFFFFF;
+      --gris: rgba(255, 255, 255, 0.7);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--noir);
+      color: var(--blanc);
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ---------- Navigation (identique aux autres pages) ---------- */
+    .nav {
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      background: none;
+    }
+
+    .nav ul {
+      display: flex;
+      gap: clamp(1.25rem, 4vw, 3.5rem);
+      list-style: none;
+    }
+
+    .nav a {
+      position: relative;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding-bottom: 4px;
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 100%; height: 1px;
+      background: var(--blanc);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.35s ease;
+    }
+
+    .nav a:hover::after,
+    .nav a:focus-visible::after,
+    .nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+    .nav a:focus-visible { outline: 1px solid var(--blanc); outline-offset: 6px; }
+
+    /* ---------- Présentation en deux colonnes ---------- */
+    .presentation {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: clamp(4rem, 10vw, 7.5rem) 1.5rem clamp(4rem, 10vw, 7rem);
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: clamp(3rem, 7vw, 6rem);
+      align-items: center;
+    }
+
+    .portrait {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #1a1a1a; /* espace réservé si l'image ne charge pas */
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.05);
+    }
+
+    .texte h1 {
+      font-family: "Viaoda Libre", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+      margin-bottom: 1.75rem;
+    }
+
+    .texte p {
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+      color: var(--gris);
+    }
+
+    .texte p + p { margin-top: 1.25rem; }
+
+    /* ---------- Témoignage pleine largeur ---------- */
+    .temoignage {
+      padding: clamp(4rem, 10vw, 8rem) clamp(1.5rem, 6vw, 4rem) clamp(5rem, 12vw, 9rem);
+      text-align: center;
+    }
+
+    .temoignage blockquote {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .temoignage blockquote p {
+      font-family: "Pinyon Script", cursive;
+      font-style: italic;
+      font-size: clamp(2rem, 5.2vw, 3.8rem);
+      line-height: 1.35;
+    }
+
+    .temoignage figcaption {
+      margin-top: 2.25rem;
+      font-size: 0.78rem;
+      font-weight: 400;
+      font-variant: small-caps;
+      text-transform: lowercase;
+      letter-spacing: 0.25em;
+      color: var(--gris);
+    }
+
+    /* ---------- Pied de page ---------- */
+    footer {
+      padding: 2rem 1.5rem 2.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--gris);
+    }
+
+    /* ---------- Mobile : une seule colonne ---------- */
+    @media (max-width: 760px) {
+      .nav { padding: 1.5rem 1rem; }
+      .nav ul { gap: 1.1rem; }
+      .nav a { font-size: 0.68rem; letter-spacing: 0.16em; }
+
+      .presentation {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 2.5rem;
+      }
+
+      .portrait { width: min(280px, 70vw); height: min(280px, 70vw); }
+    }
+
+    /* ---------- Bouton retour en haut ---------- */
+    .retour-haut {
+      position: fixed;
+      right: clamp(1rem, 3vw, 2rem);
+      bottom: clamp(1rem, 3vw, 2rem);
+      z-index: 50; /* sous la visionneuse de la galerie */
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--blanc);
+      background: var(--blanc);
+      color: var(--noir);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s linear 0.5s,
+                  background 0.3s ease, color 0.3s ease;
+    }
+
+    .retour-haut.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s,
+                  background 0.3s ease, color 0.3s ease;
+    }
+
+    .retour-haut svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      fill: none;
+      transition: transform 0.3s ease;
+    }
+
+    /* Survol : couleurs inversées, la flèche monte légèrement */
+    .retour-haut:hover,
+    .retour-haut:focus-visible {
+      background: var(--noir);
+      color: var(--blanc);
+    }
+
+    .retour-haut:hover svg,
+    .retour-haut:focus-visible svg { transform: translateY(-3px); }
+
+    .retour-haut:focus-visible { outline: 1px solid var(--blanc); outline-offset: 4px; }
+
+    /* ---------- Animations d'apparition ----------
+       .apparition : au chargement, fondu + léger glissement vers le haut
+       .defilement : fondu quand l'élément devient visible au défilement
+       --delai : décalage optionnel pour enchaîner les éléments */
+    .js .apparition {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1.2s cubic-bezier(0.22, 0.61, 0.36, 1),
+                  transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+      transition-delay: var(--delai, 0s);
+    }
+
+    .js .defilement {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 1.3s ease, transform 1.3s ease;
+      transition-delay: var(--delai, 0s);
+    }
+
+    .js .apparition.visible,
+    .js .defilement.visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js .apparition,
+      .js .defilement { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav apparition" style="--delai: 0.9s" aria-label="Navigation principale">
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="gallery.html">Galerie</a></li>
+      <li><a href="about.html" aria-current="page">À propos</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="presentation" aria-labelledby="titre-apropos">
+      <figure class="portrait apparition" style="--delai: 0.15s">
+        <!-- Remplacez par le portrait de Karina -->
+        <img src="https://picsum.photos/seed/karina-portrait/600/600" alt="Portrait de Karina">
+      </figure>
+
+      <div class="texte">
+        <h1 id="titre-apropos" class="apparition" style="--delai: 0.3s">Bonjour, je suis Karina</h1>
+        <p class="apparition" style="--delai: 0.5s">
+          Depuis plus de dix ans, je suis les couples dans l'un des plus beaux jours de leur vie.
+          J'ai découvert la photographie de mariage presque par hasard, en tenant l'appareil
+          lors du mariage d'une amie, et je n'ai plus jamais voulu faire autre chose. Ce qui me
+          touche, ce sont les instants qu'on ne prépare pas : un fou rire pendant les vœux,
+          une main posée sur une épaule, le regard d'un père qui découvre sa fille.
+        </p>
+        <p class="apparition" style="--delai: 0.65s">
+          Je travaille avec discrétion, sans mise en scène forcée, pour que vous puissiez vivre
+          votre journée pleinement. Le noir et blanc est ma façon de raconter : il enlève le
+          superflu et laisse parler les émotions. Je prends le temps de vous rencontrer avant
+          le grand jour, parce que de belles images naissent toujours de la confiance.
+        </p>
+      </div>
+    </section>
+
+    <section class="temoignage" aria-label="Témoignage">
+      <figure>
+        <blockquote class="defilement">
+          <p>« Karina a su saisir chaque émotion de notre journée. En regardant nos photos, nous revivons tout, comme si c'était hier. »</p>
+        </blockquote>
+        <figcaption class="defilement" style="--delai: 0.35s">Camille &amp; Thomas — Mariés en juin 2025</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Karina — Photographe de mariage
+  </footer>
+
+  <script>
+    // Animations d'apparition (au chargement et au défilement)
+    (() => {
+      const elementsChargement = document.querySelectorAll(".apparition");
+      const elementsDefilement = document.querySelectorAll(".defilement");
+
+      // Double requestAnimationFrame : laisse le navigateur afficher l'état initial avant le fondu
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        elementsChargement.forEach((el) => el.classList.add("visible"));
+      }));
+
+      if (!("IntersectionObserver" in window)) {
+        elementsDefilement.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+
+      const surveillance = new IntersectionObserver((entrees) => {
+        entrees.forEach((entree) => {
+          if (entree.isIntersecting) {
+            entree.target.classList.add("visible");
+            surveillance.unobserve(entree.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+
+      elementsDefilement.forEach((el) => surveillance.observe(el));
+    })();
+  </script>
+  <!-- Bouton retour en haut -->
+  <button class="retour-haut" id="retour-haut" type="button" aria-label="Retour en haut de la page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script>
+    // Bouton retour en haut : visible après 400 px de défilement
+    (() => {
+      const bouton = document.getElementById("retour-haut");
+      const SEUIL = 400;
+      let enAttente = false;
+
+      const majVisibilite = () => {
+        bouton.classList.toggle("visible", window.scrollY > SEUIL);
+        enAttente = false;
+      };
+
+      window.addEventListener("scroll", () => {
+        if (!enAttente) {
+          enAttente = true;
+          requestAnimationFrame(majVisibilite);
+        }
+      }, { passive: true });
+
+      majVisibilite();
+
+      bouton.addEventListener("click", () => {
+        const sansAnimation = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: sansAnimation ? "auto" : "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>

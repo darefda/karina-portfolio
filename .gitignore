@@ -1,0 +1,34 @@
+# Fichiers système macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Fichiers système Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Éditeurs et IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Réglages locaux de Claude Code
+.claude/
+
+# Dépendances et builds (si un outil est ajouté plus tard)
+node_modules/
+dist/
+build/
+.cache/
+
+# Variables d'environnement et secrets
+.env
+.env.*
+
+# Journaux
+*.log
+npm-debug.log*
